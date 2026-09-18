@@ -1,14 +1,18 @@
-Citations
+Citations / Acknowledgements
 ===============================================================================
 
-TDAstro relies on numerous open source packages to perform the computation. In addition to
-TDAstro itself (citation information coming soon), please make sure to cite the packages
-that your study uses.
+If you use LightCurveLynx in your research, we ask that you cite the following papers:
+
+  * Dai et. al. 2026 "LightCurveLynx: Forward Modeling of Time-Domain Surveys with Application to ZTF SN Ia DR2" (in review; see `arxiv.org/abs/2604.07134 <https://arxiv.org/abs/2604.07134>`_ )
+  * Kubica et. al. 2026 "LightCurveLynx: Fast and Nimble Time Domain Simulation for Astronomical Surveys" (`in review <https://joss.theoj.org/papers/01344d3b6112431d1a4e49e41389e587>`_)
+
+LightCurveLynx relies on numerous open source packages to perform the computation. Please make sure to cite the packages that your study uses.
+
 
 Base Libraries
 -------------------------------------------------------------------------------
 
-The following libraries are used by most TDAstro runs:
+The following libraries are used by most LightCurveLynx runs:
 
 * `astropy <https://www.astropy.org/>`_
 * `nested-pandas <https://nested-pandas.readthedocs.io/en/latest/>`_
@@ -23,28 +27,31 @@ Some runs may also use:
 * `matplotlib <https://matplotlib.org/>`_
 * `scipy <https://www.scipy.org/>`_
 
+
 Models, Effects, and Parameters
 -------------------------------------------------------------------------------
 
-TDAstro builds on a large collection of open source astronomy software for models and
+LightCurveLynx builds on a large collection of open source astronomy software for models and
 effects, each of which may have its own citation requirements and dependencies. Which models,
-effects, and parameters used will vary from simulation to simulation. TDAstro includes
+effects, and parameters used will vary from simulation to simulation. LightCurveLynx includes
 citation information in class and function docstrings to help users identify relevant citations.
 
-As an example, consider the dust extinction effect. TDAstro supports a variety of external dustmaps
+As an example, consider the dust extinction effect. LightCurveLynx supports a variety of external dustmaps
 libraries, but was primarily designed to work with the `dustmaps <https://github.com/gregreen/dustmaps>`_
-package (Green 2018). The dust extinction is computed via the ExtinctionEffect which used the
-`dust_extinction <https://github.com/karllark/dust_extinction>`_ package (Gordon 2024). In addition,
-each individual dustmap and extinction function should be cited from their original science paper.
-The `dustmaps readthedocs <https://dustmaps.readthedocs.io/en/latest/maps.html>`_ page provides
-more information on the available dustmaps and their citations.
+package (Green 2018). The dust extinction is computed via the ExtinctionEffect which uses the
+`dust_extinction <https://github.com/karllark/dust_extinction>`_ package (Gordon 2024) or the
+`extinction <https://github.com/sncosmo/extinction>`_ package (Barbary et. al. 2017). In addition,
+each individual dustmap and extinction function should be cited
+from their original science paper. The `dustmaps readthedocs <https://dustmaps.readthedocs.io/en/latest/maps.html>`_
+page provides more information on the available dustmaps and their citations.
+
 
 Citation-Compass
 -------------------------------------------------------------------------------
 
-TDAstro also uses the LINCC Frameworks `citation_compass` package to track (specifically annotated)
+LightCurveLynx also uses the LINCC Frameworks `citation_compass` package to track (specifically annotated)
 citations encountered during your simulations. Since Citation-Compass requires explicit annotations, it
-will include packages used by TDAstro (such as dustmaps), but not the references on which they depend
+will include packages used by LightCurveLynx (such as dustmaps), but not the references on which they depend
 (such as the dustmaps themselves).
 
 For more information on how to use this package, please refer to the :doc:`citations notebook <notebooks/citations>`.

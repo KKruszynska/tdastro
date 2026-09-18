@@ -5,7 +5,7 @@ Getting Started
 -----------------------------------------------------------------------------------------
 
 We recommend that new users start with the following notebooks to get a basic understanding
-of the TDAstro package and how to use it.
+of the LightCurveLynx package and how to use it.
 
 .. toctree::
     :maxdepth: 1
@@ -19,26 +19,35 @@ Technical Details
 -----------------------------------------------------------------------------------------
 
 The following notebooks provide more in-depth technical deep dives into specific 
-features and models of the TDAstro package.
+features and models of the LightCurveLynx package.
 
 .. toctree::
     :maxdepth: 1
 
     Using Rubin OpSims in Simulations <notebooks/opsim_notebook>
+    Using Rubin CCD Visit Table in Simulations <notebooks/pre_executed/rubin_ccdvisit>
+    CCD Level Obstables <notebooks/ccd_obstables>
+    Sampling Object Positions <notebooks/sampling_positions>
     Passband Demo <notebooks/passband-demo>
-    Adding New Source Types <notebooks/adding_sources>
-    Adding New Effect Types <notebooks/adding_effects>
-    Combining Sources (including Hosts/Sources) <notebooks/host_source_models>
-    Lightcurve Source Demo <notebooks/lightcurve_source_demo>
+    Simulating Spectra <notebooks/spectrograph_demo>
+    Debugging Models <notebooks/debugging>
+    Combining Models (including Hosts/Sources) <notebooks/host_source_models>
+    Extrapolation in Time and Wavelength <notebooks/extrapolation>
     Advanced Sampling Techniques <notebooks/advanced_sampling>
-    PZFlow Source Demo <notebooks/using_pzflow>
-
+    Simulating Multiple Surveys <notebooks/multiple_surveys>
+    Sampling with ModelDAGs <notebooks/pre_executed/modeldag_sampling>
+    Detector Footprints <notebooks/detector_footprint>
+    Parallel Runs <notebooks/parallel_runs>
+    Setting Saturation Limits <notebooks/saturation>
+    Using Learned PZFlow Noise Models <notebooks/pre_executed/pzflow_noise_models>
+    Data-Driven Noise from Rubin DP1 <notebooks/pre_executed/data_driven_noise_dp1>
+    SN Ia Intrinsic Scatter Models <notebooks/intrinsic_scatter>
 
 Citations
 -----------------------------------------------------------------------------------------
 
 The following note provides an overview of how to use the `citation_compass` package to
-track citations in your TDAstro simulations.
+track citations in your LightCurveLynx simulations.
 
 .. toctree::
     :maxdepth: 1
@@ -49,17 +58,71 @@ track citations in your TDAstro simulations.
 Example Simulations
 -----------------------------------------------------------------------------------------
 
-The following notebooks provide example simulations using the TDAstro package.
+The following notebooks provide example simulations using the LightCurveLynx package (listed
+in roughly alphabetical order of simulation package or simulation type).
 
 .. toctree::
     :maxdepth: 1
 
-    PLAsTiCC SNIa <notebooks/pre_executed/plasticc_snia>
+    Rubin DP2 (end to end example) <notebooks/pre_executed/rubin_dp2>
+    AGN Damped Random Walk Model <notebooks/pre_executed/agn>
+    Basic SNIa Simulation <notebooks/simple_snia>
+    Simulating SNIa with Rubin Opsim <notebooks/pre_executed/plasticc_snia>
+    EzTaoX <notebooks/pre_executed/eztaox_example>
+    GoPreaux <notebooks/pre_executed/gopreaux_example>
+    Lightcurve Template Model Demo <notebooks/lightcurve_source_demo>
+    Microlensing Effect Example <notebooks/pre_executed/microlensing>
+    PyLIMA Micro-Lensing Model <notebooks/pre_executed/pylima_example>
+    PZFlow Source Demo <notebooks/pre_executed/using_pzflow>
+    Redback Models <notebooks/pre_executed/redback_example>
     Resampling LCLIB <notebooks/pre_executed/lclib_example>
+    SNANA Models <notebooks/pre_executed/snana_example>
+    Synphot-based Models <notebooks/pre_executed/synphot_example>
+    BayeSN Supernova Ia Model <notebooks/pre_executed/bayeSN_example>
 
 
-Running TDAstro in a Jupyter Notebook
+Other Surveys
 -----------------------------------------------------------------------------------------
 
-For instructions on how to add the TDAstro kernel to your Jupyter Notebook environment, see the
+The following notebooks provide example simulations using non-Rubin surveys.
+
+.. toctree::
+    :maxdepth: 1
+
+    All-Sky ObsTable Example <notebooks/location_free_obstable>
+    Argus Survey (prototype development)<notebooks/pre_executed/argus_example>
+    SkyMapper Survey <notebooks/pre_executed/skymapper_example>
+
+
+Extending LightCurveLynx
+-----------------------------------------------------------------------------------------
+
+The following notebooks provide examples of how you can add your own models, surveys, and effects
+to the LightCurveLynx package.
+
+.. toctree::
+    :maxdepth: 1
+
+    Adding New Model Types <notebooks/adding_models>
+    Adding New Effect Types <notebooks/adding_effects>
+    Creating Time Varying Effects <notebooks/time_varying_effects>
+    Adding Custom Surveys <notebooks/custom_survey>
+    Creating Custom Function Nodes <notebooks/function_nodes>
+
+
+The following notebooks provide more in-depth examples of how to wrap external packages
+for use in LightCurveLynx.
+
+.. toctree::
+    :maxdepth: 1
+
+    Wrapping Bagle Models <notebooks/pre_executed/wrapping_bagle>
+    Wrapping Redback Models <notebooks/pre_executed/wrapping_redback>
+    Wrapping VBMicrolensing <notebooks/pre_executed/wrapping_vbmicrolensing>
+
+
+Running LightCurveLynx in a Jupyter Notebook
+-----------------------------------------------------------------------------------------
+
+For instructions on how to add the LightCurveLynx kernel to your Jupyter Notebook environment, see the
 :doc:`index page <index>`.

@@ -1,51 +1,78 @@
 
 [project]
-name = "tdastro"
-license = {file = "LICENSE"}
+name = "lightcurvelynx"
+license = "MIT"
+license-files = ["LICENSE"]
 readme = "README.md"
 authors = [
     { name = "LINCC Frameworks", email = "lincc-frameworks-team@lists.lsst.org" }
 ]
 classifiers = [
     "Development Status :: 4 - Beta",
-    "License :: OSI Approved :: MIT License",
     "Intended Audience :: Developers",
     "Intended Audience :: Science/Research",
     "Operating System :: OS Independent",
     "Programming Language :: Python",
 ]
 dynamic = ["version"]
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 dependencies = [
     "astropy",
+    "astroquery",
     "cdshealpix",
     "citation-compass>=0.0.3",
-    "dust_extinction",
-    "extinction>=0.4.7",  # Needed by sncosmo
-    "jax",
     "matplotlib",
-    "nested-pandas",
-    "numpy>2.0",
+    "mocpy",
+    "nested-pandas>=0.6.0",
+    "networkx",  # Used for graph visualization
+    "numpy>=2.0",
     "pandas",
     "pooch",
-    "pzflow",
+    "pyarrow>19.0.1",
+    "PyYAML>=6.0",
+    "regions",
     "scipy",
-    "sncosmo",
+    "sncosmo",    
+    "tqdm",
 ]
 
 [project.urls]
-"Source Code" = "https://github.com/lincc-frameworks/tdastro"
+"Source Code" = "https://github.com/lincc-frameworks/lightcurvelynx"
 
 # On a mac, install optional dependencies with `pip install '.[dev]'` (include the single quotes)
 [project.optional-dependencies]
 dev = [
-    "asv==0.6.4", # Used to compute performance benchmarks
+    "asv[virtualenv]==0.6.6", # Used to compute performance benchmarks
+    "bilby",  # Used for Bayesian inference
+    "dust_extinction",
+    "extinction>=0.4.7",
     "fsspec[http]",  # Read OpSim file from the web with utils/make_opsim_shorten.py
     "jupyter", # Clears output from Jupyter notebooks
+    "jax",
+    "lsdb>=0.10.2",
+    "modeldag",
+    "networkx",  # Used for graph visualization
     "pre-commit", # Used to run checks before finalizing a git commit
     "pytest",
     "pytest-cov", # Used to report total code coverage
+    "pzflow>=4.0",
     "ruff", # Used for static linting of files
+    "synphot", # Used for SED modeling tests
+    "VBMicrolensing",  # used for microlensing tests
+]
+
+# Install all the optional astro dependencies with `pip install '.[all]'`
+# (include the single quotes)
+all = [
+    "bilby",  # Used for Bayesian inference
+    "dust_extinction",
+    "extinction>=0.4.7",  # Needed by sncosmo
+    "jax",
+    "lsdb>=0.10.2",  # Used to read and write LSDB catalogs
+    "networkx",  # Used for graph visualization
+    "pzflow>=4.0",
+    "synphot",  # used for SED modeling tests
+    "VBMicrolensing",  # used for microlensing tests
 ]
 
 [build-system]
@@ -56,25 +83,18 @@ requires = [
 build-backend = "setuptools.build_meta"
 
 [tool.setuptools_scm]
-write_to = "src/tdastro/_version.py"
+write_to = "src/lightcurvelynx/_version.py"
 
 [tool.pytest.ini_options]
 testpaths = [
     "tests",
+    "src",
+    "docs",
 ]
-
-[tool.black]
-line-length = 110
-target-version = ["py310"]
-
-[tool.isort]
-profile = "black"
-line_length = 110
+addopts = "--doctest-modules --doctest-glob=*.rst"
 
 [tool.ruff]
 line-length = 110
-target-version = "py310"
-
 [tool.ruff.lint]
 select = [
     # pycodestyle
@@ -104,7 +124,6 @@ select = [
     "D417",
     "D419",
 ]
-
 ignore = [
     "UP006", # Allow non standard library generics in type hints
     "UP007", # Allow Union in type hints
@@ -119,5 +138,6 @@ ignore = [
     "SIM108" # Allow if-else blocks that could be ternary expressions
 ]
 
+
 [tool.coverage.run]
-omit=["src/tdastro/_version.py"]
+omit=["src/lightcurvelynx/_version.py"]
